@@ -1,0 +1,91 @@
+/* Clean, bright light background */
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+  background-color: #f9f9fb;
+}
+
+.eyes-container {
+  display: flex;
+  gap: 20px;
+}
+
+.eye-svg {
+  width: 280px;
+  height: auto;
+  overflow: visible;
+}
+
+/* Horizontally mirrors the right eye so both eyes match symmetrically */
+.eye-svg.mirror {
+  transform: scaleX(-1);
+}
+
+/* Arched eyebrows */
+.eyebrow {
+  fill: #2c1e16;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.12));
+}
+
+/* Subtle upper eyelid crease */
+.crease {
+  fill: none;
+  stroke: #b89f8d;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+/* Eyeball white (sclera) */
+.sclera {
+  fill: #ffffff;
+}
+
+/* Crisp lash-line outline */
+.eye-outline {
+  fill: none;
+  stroke: #181412;
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+
+/* Thick, fanned upper eyelashes */
+.upper-lashes path {
+  fill: none;
+  stroke: #14100e;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+
+/* Delicate lower eyelashes */
+.lower-lashes path {
+  fill: none;
+  stroke: #3d332c;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+
+/* Skin-toned eyelid hidden above the eye when open */
+.eyelid-group {
+  transform: translateY(-105px);
+  transition: transform 0.15s ease-in-out;
+}
+
+/* Slides the skin-toned eyelid down over the eye when closed */
+.eye-svg.closed .eyelid-group {
+  transform: translateY(0);
+}
+
+body {
+  flex-direction: column;
+}
+
+.status-bar {
+  margin-top: 24px;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 0.95rem;
+  color: #6b645e;
+  letter-spacing: 0.3px;
+}
